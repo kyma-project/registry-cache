@@ -84,4 +84,5 @@ jobs:
             ./config/samples/default_registry_cache_cr.yaml; do
             [ -f "$f" ] && assets+=("$f")
           done
-          gh release create "$TAG" --generate-notes "${assets[@]}"
+          # Rerun-safe: skip creation if a release for the tag already exists.
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes "${assets[@]}"

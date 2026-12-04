@@ -68,13 +68,20 @@ jobs:
           IMG: ${{ needs.setup.outputs.image_registry }}:${{ needs.setup.outputs.tag_experimental }}
 
       - name: Create Release and Generate Notes
-        uses: softprops/action-gh-release@v3
-        with:
-          files: | 
-            ./config/crd/crd-docs.md
-            ./registry-cache.yaml
-            ./registry-cache-experimental.yaml
-            ./config/samples/default_registry_cache_cr.yaml
-          generate_release_notes: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          # Collect release assets, skipping any that were not produced
+          # (the experimental installer is only built for experimental tags).
+          assets=()
+          for f in \
+            ./config/crd/crd-docs.md \
+            ./registry-cache.yaml \
+            ./registry-cache-experimental.yaml \
+            ./config/samples/default_registry_cache_cr.yaml; do
+            [ -f "$f" ] && assets+=("$f")
+          done
+          gh release create "$TAG" --generate-notes "${assets[@]}"

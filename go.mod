@@ -3,7 +3,7 @@ module github.com/kyma-project/registry-cache
 go 1.27.5
 
 require (
-	github.com/gardener/gardener-extension-registry-cache v0.23.1
+	github.com/gardener/gardener-extension-registry-cache v0.26.0
 	github.com/go-logr/logr v1.4.4
 	github.com/onsi/ginkgo/v2 v2.35.0
 	github.com/onsi/gomega v1.42.0
